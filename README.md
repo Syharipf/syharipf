@@ -102,12 +102,12 @@ Tests:  5 passed, 1 known limitation, 6 total
   </tr>
 </table>
 
-## 📊 Contribution Test Run
+## 📊 GitHub Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
-  <img alt="Contribution calendar rendered as a test run: days with contributions pass, empty days are skipped" src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
+  <img alt="GitHub contribution calendar with an underwater ASCII reef and purple activity tiles" src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
 </picture>
 
 ## 🎌 Anime Test Suite

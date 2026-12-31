@@ -1,7 +1,6 @@
-"""Render profile data as animated test-run reports (SVG).
+"""Render GitHub contributions and anime activity as profile SVGs.
 
-contributions: every day is a test case. A day with contributions passes, an empty day is skipped.
-  A scanner sweeps the grid like a test runner, then the summary appears.
+contributions: an underwater calendar of daily GitHub activity.
 anime: every MyAnimeList entry is a test case. Completed passes, watching runs, on hold is skipped,
   dropped fails, plan to watch is todo.
 
@@ -36,10 +35,7 @@ THEMES = {
 
 CELL, GAP = 11, 3
 STEP = CELL + GAP
-X0, Y0 = 52, 112          # grid origin
-DUR = "10s"               # one full test run, looped
-SCAN_END = 0.7            # fraction of DUR spent scanning
-WIDTH = X0 + 53 * STEP - GAP + 20  # a full year of weeks; the anime card matches it
+WIDTH = 814
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 UA = {"User-Agent": "Mozilla/5.0 (profile test-report)"}
 
@@ -85,21 +81,6 @@ def recent(items, n=3):
     return sorted(items, key=lambda a: a.get("updated_at") or 0, reverse=True)[:n]
 
 
-def streaks(counts):
-    """(current, longest) runs of non-zero days. Today may still be empty without breaking the streak."""
-    longest = run = 0
-    for c in counts:
-        run = run + 1 if c else 0
-        longest = max(longest, run)
-    tail = counts[:-1] if counts and not counts[-1] else counts
-    current = 0
-    for c in reversed(tail):
-        if not c:
-            break
-        current += 1
-    return current, longest
-
-
 def frame(width, height, title, command, t):
     """Terminal window: background, title bar, and the command line."""
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -122,93 +103,89 @@ def fade_in(delay, dur=0.5):
 
 
 def render(login, weeks, t):
-    days = [d for w in weeks for d in w["contributionDays"]]
-    counts = [d["contributionCount"] for d in days]
-    passed = sum(1 for c in counts if c)
-    skipped = len(counts) - passed
-    current, longest = streaks(counts)
-    coverage = 100 * passed / len(counts) if counts else 0
-
-    grid_w = len(weeks) * STEP - GAP
-    grid_h = 7 * STEP - GAP
-    width = X0 + grid_w + 20
-    height = Y0 + grid_h + 128
-    k = f"0;{SCAN_END};0.99;1"   # keyTimes shared by the scan animations
-
-    out = frame(width, height, f"contributions.spec.ts — {login}",
-                "qa run --suite contributions --since 365d", t)
-
-    # RUNS/PASS status line
-    for label, color, values in [("RUNS", t["run"], "1;1;0;0;1"), ("PASS", t["ok"], "0;0;1;1;0")]:
-        base = values.split(";")[2]  # static renderers show the finished state
-        out.append(f'<g opacity="{base}"><rect x="20" y="68" width="44" height="18" rx="3" fill="{color}"/>'
-                   f'<text x="42" y="81" text-anchor="middle" font-weight="700" fill="{t["badge_text"]}">{label}</text>'
-                   f'<animate attributeName="opacity" values="{values}" keyTimes="0;{SCAN_END};{SCAN_END + 0.01};0.99;1" '
-                   f'dur="{DUR}" repeatCount="indefinite"/></g>')
-    out.append(f'<text x="74" y="81" fill="{t["text"]}">profile/<tspan font-weight="700">contributions.spec.ts</tspan></text>')
-
-    # month + weekday labels
-    last_col = -3
-    prev_month = None
-    for i, w in enumerate(weeks):
-        month = w["contributionDays"][0]["date"][:7]
-        if month != prev_month and i - last_col >= 3 and i < len(weeks) - 2:
-            name = datetime.strptime(month, "%Y-%m").strftime("%b")
-            out.append(f'<text x="{X0 + i * STEP}" y="{Y0 - 8}" font-size="10" fill="{t["muted"]}">{name}</text>')
-            last_col = i
-        prev_month = month
-    for row, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        out.append(f'<text x="20" y="{Y0 + row * STEP + 9}" font-size="10" fill="{t["muted"]}">{name}</text>')
-
-    # pending layer, then the result layer revealed by the scanner
-    cells_pending, cells_result = [], []
-    for i, w in enumerate(weeks):
-        for d in w["contributionDays"]:
-            row = datetime.strptime(d["date"], "%Y-%m-%d").weekday()
-            row = (row + 1) % 7  # GitHub rows start on Sunday
-            x, y = X0 + i * STEP, Y0 + row * STEP
-            lvl = d["contributionLevel"]
-            fill = t["levels"][LEVELS.index(lvl)] if lvl in LEVELS else t["skipped"]
-            tip = f'{d["date"]}: {d["contributionCount"]} contributions — {"passed" if d["contributionCount"] else "skipped"}'
-            cells_pending.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" '
-                                 f'fill="none" stroke="{t["border"]}"/>')
-            cells_result.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2" fill="{fill}">'
-                                f'<title>{tip}</title></rect>')
-    out.append(f'<clipPath id="reveal"><rect x="{X0 - 2}" y="{Y0 - 2}" width="{grid_w + 4}" height="{grid_h + 4}">'
-               f'<animate attributeName="width" values="0;{grid_w + 4};{grid_w + 4};0" keyTimes="{k}" '
-               f'dur="{DUR}" repeatCount="indefinite"/></rect></clipPath>')
-    out.append("<g>" + "".join(cells_pending) + "</g>")
-    out.append('<g clip-path="url(#reveal)">' + "".join(cells_result) + "</g>")
-    out.append(f'<rect x="{X0 - 3}" y="{Y0 - 5}" width="2" height="{grid_h + 10}" rx="1" fill="{t["scanner"]}" opacity="0">'
-               f'<animate attributeName="x" values="{X0 - 3};{X0 + grid_w + 1};{X0 + grid_w + 1};{X0 - 3}" '
-               f'keyTimes="{k}" dur="{DUR}" repeatCount="indefinite"/>'
-               f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{SCAN_END};{SCAN_END + 0.01};1" '
-               f'dur="{DUR}" repeatCount="indefinite"/></rect>')
-
-    # jest-style summary, shown once the scan finishes
-    y = Y0 + grid_h + 32
-    rows = [
-        ("Tests:", f'<tspan fill="{t["ok"]}" font-weight="700">{passed} passed</tspan>, '
-                   f'<tspan fill="{t["warn"]}">{skipped} skipped</tspan>, {len(counts)} total'),
-        ("Assertions:", f'{sum(counts):,} contributions'),
-        ("Streak:", f'{current} days current, {longest} days longest'),
-        ("Coverage:", f'{coverage:.1f}% of days'),
-        ("Ran at:", f'<tspan fill="{t["muted"]}">{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC</tspan>'),
+    x0, y0 = 102, 112
+    width = x0 + max(53, len(weeks)) * STEP + 92
+    dark = t is THEMES["dark"]
+    surface, deep, ink, muted, current = (
+        ("#0c0d10", "#08182b", "#f3f2fa", "#b9c9df", "#4baebc") if dark else
+        ("#f6f8ff", "#dceef8", "#222344", "#495672", "#397f96")
+    )
+    palette = (["#10263a", "#35234f", "#50326f", "#6c4894", "#9066b6"] if dark else
+               ["#c9dfec", "#c4b0df", "#aa8dcf", "#8054ab", "#66359a"])
+    glyphs = ("·", ".", "+", "*", "#")
+    counts = [d["contributionCount"] for week in weeks for d in week["contributionDays"]]
+    summary = f"{sum(counts):,} contributions across {sum(map(bool, counts))} active days"
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="280" '
+        f'viewBox="0 0 {width} 280" role="img" aria-labelledby="heading summary">',
+        f'<title id="heading">GitHub contributions · {html.escape(login)}</title>',
+        f'<desc id="summary">{summary}</desc>',
+        '<defs><linearGradient id="water" x2="0" y2="100%">',
+        f'<stop stop-color="{surface}"/><stop offset="55%" stop-color="{deep}"/>'
+        f'<stop offset="100%" stop-color="{surface}"/></linearGradient></defs>',
+        f'<rect width="{width}" height="280" rx="10" fill="url(#water)"/>',
+        f'<path d="M24 44H{width - 24} M24 241H{width - 24}" stroke="{muted}" opacity=".22"/>',
+        f'<g font-family="system-ui,sans-serif" fill="{ink}">',
+        '<text x="24" y="29" font-size="17" font-weight="600">GitHub contributions</text>',
+        f'<text x="{width - 24}" y="29" text-anchor="end" fill="{muted}" font-size="12">'
+        f'{html.escape(login)}</text>',
+        f'<text x="24" y="264" font-size="13">{summary}</text>',
+        '</g>',
     ]
-    out.append('<g>')
-    for i, (label, value) in enumerate(rows):
-        out.append(f'<text x="20" y="{y + i * 19}" fill="{t["text"]}"><tspan font-weight="700">{label}</tspan>'
-                   f'<tspan x="120">{value}</tspan></text>')
-    out.append(f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{SCAN_END};{SCAN_END + 0.05};0.99;1" '
-               f'dur="{DUR}" repeatCount="indefinite"/></g>')
 
-    # legend
-    lx = X0 + grid_w - 5 * STEP - 40  # leaves room for the "passed" label
-    out.append(f'<text x="{lx - 6}" y="{y + 9 - 12}" text-anchor="end" font-size="10" fill="{t["muted"]}">skipped</text>')
-    for i, c in enumerate([t["skipped"], *t["levels"]]):
-        out.append(f'<rect x="{lx + i * STEP}" y="{y - 12}" width="{CELL}" height="{CELL}" rx="2" fill="{c}"/>')
-    out.append(f'<text x="{lx + 5 * STEP + 3}" y="{y + 9 - 12}" font-size="10" fill="{t["muted"]}">passed</text>')
+    # The reef frames the grid, leaving every calendar tile unobstructed.
+    out.append(f'<g aria-hidden="true" fill="none" stroke="{current}" opacity=".45">')
+    for edge in (0, width):
+        direction = 1 if edge == 0 else -1
+        for offset in (0, 15, 29):
+            out.append(f'<path transform="translate({edge} {offset}) scale({direction} 1)" '
+                       'd="M0 197C88 178 4 123 44 87S102 69 92 57" '
+                       'stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>')
+    out.append('</g>')
+    creatures = [
+        (.24, 59, (" .---. ", "(@@@@)", " :|:| ", " .: . "), "#a67bd1"),
+        (.53, 62, ("      _..----.._       /", "  _.-'::++++:::`---._/ ", "<(o)::::::::::---.___/ ", "  `---.___.---'        "), current),
+        (.72, 217, ("    .-+++-.    ", " <==(@#@)==>   ", "    `-+++-'    "), "#a67bd1"),
+        (.35, 221, (" o O o O o O o O o O o O o O o O o O ", "  .|  :|  .|  :|  .|  :|  .|  :|  .| "), current),
+    ]
+    out.append(f'<g aria-hidden="true" font-family="{FONT}" font-size="9" text-anchor="middle" xml:space="preserve">')
+    for position, top, lines, color in creatures:
+        for row, line in enumerate(lines):
+            out.append(f'<text x="{width * position:.1f}" y="{top + row * 6}" '
+                       f'fill="{color}">{html.escape(line)}</text>')
+    out.append('</g>')
 
+    out.append(f'<g font-family="system-ui,sans-serif" font-size="10" fill="{muted}">')
+    last_col, previous_month = -3, None
+    for col, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            month = day["date"][:7]
+            if month != previous_month and col - last_col >= 3:
+                label = datetime.strptime(month, "%Y-%m").strftime("%b")
+                out.append(f'<text x="{x0 + col * STEP}" y="104">{label}</text>')
+                last_col = col
+            previous_month = month
+    for row, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        out.append(f'<text x="{x0 - 29}" y="{y0 + row * STEP + 9}">{label}</text>')
+    lx = width - 142
+    out.append(f'<text x="{lx - 7}" y="263" text-anchor="end">Less</text>')
+    out.append(f'<text x="{lx + 5 * STEP + 3}" y="263">More</text></g>')
+
+    out.append(f'<g font-family="{FONT}" font-size="9" font-weight="700" text-anchor="middle">')
+    for col, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            row = (datetime.strptime(day["date"], "%Y-%m-%d").weekday() + 1) % 7
+            x, y = x0 + col * STEP, y0 + row * STEP
+            level = day["contributionLevel"]
+            index = LEVELS.index(level) + 1 if level in LEVELS else 0
+            foreground = "#faf4ff" if dark or index >= 3 else "#34234b"
+            out.append(f'<g><title>{day["date"]}: {day["contributionCount"]} contributions</title>'
+                       f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{palette[index]}" '
+                       f'stroke="{muted}" stroke-opacity=".3" stroke-width=".6"/>'
+                       f'<text x="{x + CELL / 2}" y="{y + 8}" fill="{foreground}">{glyphs[index]}</text></g>')
+    out.append('</g>')
+    for i, color in enumerate(palette):
+        out.append(f'<rect x="{lx + i * STEP}" y="254" width="{CELL}" height="{CELL}" rx="2.5" fill="{color}"/>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -279,14 +256,13 @@ def render_anime(user, items, covers, t):
 
 
 def check():
-    assert streaks([]) == (0, 0)
-    assert streaks([1, 1, 0, 1, 1, 1]) == (3, 3)
-    assert streaks([1, 1, 1, 0, 2, 0]) == (1, 3)   # empty today keeps yesterday's streak
-    assert streaks([1, 0, 0]) == (0, 1)
     weeks = [{"contributionDays": [{"date": f"2026-01-0{d}", "contributionCount": d % 2,
                                     "contributionLevel": "FIRST_QUARTILE" if d % 2 else "NONE"}
                                    for d in range(4, 8)]}]
-    assert "2 passed" in render("demo", weeks, THEMES["dark"])
+    for theme in THEMES.values():
+        svg = render("demo", weeks, theme)
+        assert "2 contributions across 2 active days" in svg
+        assert "2026-01-05: 1 contributions" in svg
     anime = [{"status": st, "score": sc, "num_watched_episodes": 3, "anime_num_episodes": 0,
               "anime_title": "A" * 30, "anime_title_eng": "", "updated_at": i}
              for i, (st, sc) in enumerate([(2, 8), (2, 6), (1, 0), (4, 3)])]
@@ -306,6 +282,14 @@ if __name__ == "__main__":
     anime = fetch_anime(mal_user)
     covers = [cover(a["anime_image_path"]) for a in recent(anime)]
     os.makedirs(out_dir, exist_ok=True)
+    if os.environ.get("RENDER_CONTRIBUTIONS_ANIMATION") == "1":
+        calendar = [
+            {"column": col, "row": (datetime.fromisoformat(day["date"]).weekday() + 1) % 7,
+             "date": day["date"], "count": day["contributionCount"]}
+            for col, week in enumerate(weeks) for day in week["contributionDays"]
+        ]
+        with open(os.path.join(out_dir, "contributions.json"), "w") as f:
+            json.dump(calendar, f)
     for name, theme in THEMES.items():
         with open(os.path.join(out_dir, f"test-report-{name}.svg"), "w") as f:
             f.write(render(login, weeks, theme))

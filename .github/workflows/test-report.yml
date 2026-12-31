@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - scripts/test_report.py
+      - scripts/contributions.html
+      - scripts/render_contributions.mjs
       - .github/workflows/test-report.yml
 
 permissions:
@@ -16,7 +18,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -26,8 +28,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
           MAL_USER: Syharipf
+          RENDER_CONTRIBUTIONS_ANIMATION: "1"
 
-      - name: Push SVGs to the output branch
+      - name: Render Anchor animation
+        run: |
+          npm install --no-save --no-package-lock playwright@1.61.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+          node scripts/render_contributions.mjs out
+
+      - name: Push profile assets to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: test-report-output
