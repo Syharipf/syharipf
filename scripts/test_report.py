@@ -82,8 +82,8 @@ def recent(items, n=3):
 
 
 def render(login, weeks, t):
-    x0, y0 = 70, 112
-    width = x0 + max(53, len(weeks)) * STEP + 60
+    x0, y0 = 36, 112
+    width = x0 + max(53, len(weeks)) * STEP + 5
     dark = t is THEMES["dark"]
     surface, deep, ink, muted, current = (
         ("#0c0d10", "#08182b", "#f3f2fa", "#b9c9df", "#4baebc") if dark else
@@ -91,7 +91,8 @@ def render(login, weeks, t):
     )
     palette = (["#10263a", "#35234f", "#50326f", "#6c4894", "#9066b6"] if dark else
                ["#c9dfec", "#c4b0df", "#aa8dcf", "#8054ab", "#66359a"])
-    glyphs = ("·", ".", "+", "*", "#")
+    palette[0] = "none"
+    glyphs = ("", ".", "+", "*", "#")
     counts = [d["contributionCount"] for week in weeks for d in week["contributionDays"]]
     summary = f"{sum(counts):,} contributions across {sum(map(bool, counts))} active days"
     out = [
@@ -112,7 +113,12 @@ def render(login, weeks, t):
         '</g>',
     ]
 
-    # The reef frames the grid, leaving every calendar tile unobstructed.
+    for i, color in enumerate(palette[1:], 1):
+        out.append(f'<linearGradient id="glass{i}" x2="65%" y2="100%">'
+                   f'<stop stop-color="#cea5fb" stop-opacity=".65"/>'
+                   f'<stop offset=".43" stop-color="{color}" stop-opacity=".58"/>'
+                   f'<stop offset="1" stop-color="{color}" stop-opacity=".75"/></linearGradient>')
+        palette[i] = f"url(#glass{i})"
     out.append(f'<g aria-hidden="true" fill="none" stroke="{current}" opacity=".45">')
     for edge in (0, width):
         direction = 1 if edge == 0 else -1
@@ -164,7 +170,7 @@ def render(login, weeks, t):
                        f'<text x="{x + CELL / 2}" y="{y + 10}" fill="{foreground}">{glyphs[index]}</text></g>')
     out.append('</g>')
     for i, color in enumerate(palette):
-        out.append(f'<rect x="{lx + i * STEP}" y="254" width="{CELL}" height="{CELL}" rx="2.5" fill="{color}"/>')
+        out.append(f'<rect x="{lx + i * STEP}" y="254" width="{CELL}" height="{CELL}" rx="2.5" fill="{color}" stroke="{muted}" stroke-opacity=".3"/>')
     out.append("</svg>")
     return "\n".join(out)
 

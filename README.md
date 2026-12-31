@@ -110,11 +110,11 @@
 
 </details>
 
-<a href="https://github.com/syharipf/syharipf/blob/main/scripts/contributions.html">
+<a href="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
-  <img width="100%" alt="My GitHub contributions under an ASCII reef. Open the calendar source." src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
+  <img width="100%" alt="My GitHub contributions under an ASCII reef. Open the full-size calendar." src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
 </picture>
 </a>
 

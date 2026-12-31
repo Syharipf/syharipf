@@ -12,11 +12,14 @@ let seed=321
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
 // Preserve the reference scene’s plankton seed after its 365 simulated days.
 for(let i=0;i<365;i++)rand()
-const step=20, originX=60, originY=74
+const originX=54
+let step,originY
 const X=i=>originX+step*calendar[i].column,Y=i=>originY+step*calendar[i].row
 
 window.setCalendar = data => {
  calendar=data
+ step=1098/Math.max(53,data.at(-1).column+1)
+ originY=134-3*step
  days=data.map(day=>day.count)
  activity=new Map(data.map(day=>[day.column*7+day.row,day.count]))
 }
@@ -29,7 +32,7 @@ window.renderFrame = seconds => {
  g.font='500 15px system-ui';g.fillStyle='#bae6df'
  g.fillText(days.reduce((a,b)=>a+b,0).toLocaleString('en')+' contributions across '+days.filter(Boolean).length+' active days',12,322)
  g.fillStyle='#b9bace';g.fillText('Less',980,322);g.fillText('More',1100,322)
- colors.forEach((color,i)=>{g.fillStyle=color;g.beginPath();g.roundRect(1018+i*15,316,11,11,2);g.fill()})
+ colors.forEach((color,i)=>{g.beginPath();g.roundRect(1018+i*15,316,11,11,2);if(i){g.fillStyle=color;g.fill()}else{g.strokeStyle="#688899";g.stroke()}})
  g.strokeStyle='#282831';g.lineWidth=1;g.beginPath();g.moveTo(0,39);g.lineTo(1148,39);g.moveTo(0,307);g.lineTo(1148,307);g.stroke()
 
 }
@@ -289,13 +292,17 @@ function siphonophore(){
 }
 function tile(v,i){
  const x=X(i),y=Y(i),level=v?Math.min(4,Math.ceil(v/2.5)):0
- g.beginPath();g.roundRect(x-9,y-9,18,18,3)
- g.fillStyle=colors[level];g.fill()
- g.lineWidth=.8;g.strokeStyle=v?'#b8a3d333':'#599db32a';g.stroke()
- if(!v){dot(x,y,.77,'#47677e');return}
+ g.beginPath();g.roundRect(x-(step-1)/2,y-(step-1)/2,step-1,step-1,3)
+ if(!v){g.strokeStyle="#96cce020";g.lineWidth=1;g.stroke();return}
+ const glass=g.createLinearGradient(x-9,y-10,x+7,y+10)
+ glass.addColorStop(0,['','#aa83da91','#b890edaa','#d5abffba','#e7c5ffcd'][level])
+ glass.addColorStop(.43,colors[level]+'94')
+ glass.addColorStop(1,colors[level]+'bf')
+ g.fillStyle=glass;g.fill()
+ g.lineWidth=1;g.strokeStyle='#d4baffa1';g.stroke()
  const glint=Math.min(1,v/8)*Math.max(0,cos(t*1.65-x*.019-y*.035))**14
  g.fillStyle='rgba(255,255,255,'+(.06+.22*glint)+')';g.fillRect(x-5,y-8,10,1)
- g.fillStyle='#c6abdf99'
+ g.fillStyle='#f0dfffcc'
  g.font='bold 12px monospace';g.textAlign='center';g.fillText(['','.','+','*','#'][level],x,y+4)
  g.textAlign='left'
 }
@@ -303,7 +310,7 @@ function tile(v,i){
 function draw(){
  g.clearRect(0,0,1148,266)
  water()
- g.save();g.beginPath();g.rect(0,0,1148,266);g.rect(originX-10,originY-10,(calendar.at(-1).column+1)*step,7*step);g.clip('evenodd')
+ g.save();g.beginPath();g.rect(0,0,1148,266);g.clip()
  sparks()
  jelly(326,24,.92,1,true);jelly(376,22,.54,4,false);jelly(817,224,.94,3,false);jelly(856,229,.65,2,true)
  humpback(627,27);seaTurtle(431,229)
@@ -329,15 +336,15 @@ function draw(){
   const month=day.date.slice(0,7)
   if(month!==previousMonth&&day.column-lastColumn>=3){
    const label=new Date(day.date+'T00:00Z').toLocaleString('en',{month:'short',timeZone:'UTC'})
-   g.lineWidth=3;g.strokeStyle='#071427';g.strokeText(label,X(i)-8,58)
-   g.fillText(label,X(i)-8,58)
+   g.lineWidth=3;g.strokeStyle='#071427';g.strokeText(label,Math.min(X(i)-9,1110),55)
+   g.fillText(label,Math.min(X(i)-9,1110),55)
    lastColumn=day.column
    previousMonth=month
   }
  }
  ;['Mon','Wed','Fri'].forEach((s,j)=>{
   const y=originY+(1+2*j)*step+5
-  g.strokeText(s,14,y);g.fillText(s,14,y)
+  g.strokeText(s,5,y);g.fillText(s,5,y)
  })
  days.forEach(tile)
  {
