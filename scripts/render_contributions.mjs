@@ -6,6 +6,11 @@ import { chromium } from 'playwright';
 
 const [directory, duration = '48'] = process.argv.slice(2);
 const fps = 30;
+const totalFrames = Math.round(Number(duration) * fps);
+const blendFrames = Math.min(24, Math.floor(totalFrames / 4));
+if (!Number.isSafeInteger(totalFrames) || totalFrames < 4) {
+  throw new Error('Duration must contain at least four frames');
+}
 const dataPath = join(directory, 'contributions.json');
 const calendar = JSON.parse(await readFile(dataPath, 'utf8'));
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -19,7 +24,7 @@ try {
 
   const encoder = spawn('ffmpeg', [
     '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps),
-    '-c:v', 'png', '-i', '-', '-an', '-c:v', 'libwebp_anim', '-quality', '65',
+    '-c:v', 'png', '-i', '-', '-an', '-c:v', 'libwebp_anim', '-quality', '55',
     '-loop', '0', join(directory, 'contributions.webp'),
   ], { stdio: ['pipe', 'ignore', 'inherit'] });
   const encoded = once(encoder, 'exit');
@@ -28,11 +33,27 @@ try {
   encoder.stdin.on('error', () => {});
 
   try {
-    for (let frame = 0; frame < Number(duration) * fps; frame++) {
-      const png = await page.evaluate(time => {
+    for (let frame = 0; frame < totalFrames; frame++) {
+      const png = await page.evaluate(({ time, restart, blend }) => {
+        const source = document.querySelector('canvas');
+        const output = document.createElement('canvas');
+        output.width = 920;
+        output.height = 271;
+        const context = output.getContext('2d');
         window.renderFrame(time);
-        return document.querySelector('canvas').toDataURL().split(',')[1];
-      }, frame / fps);
+        context.drawImage(source, 0, 0, output.width, output.height);
+        if (blend > 0) {
+          window.renderFrame(restart);
+          context.globalAlpha = blend;
+          context.drawImage(source, 0, 0, output.width, output.height);
+        }
+        return output.toDataURL().split(',')[1];
+      }, {
+        time: (frame + blendFrames) / fps,
+        restart: (frame - (totalFrames - blendFrames)) / fps,
+        // Blend into the lead-in that immediately precedes the first frame.
+        blend: Math.max(0, (frame - (totalFrames - blendFrames) + 1) / blendFrames),
+      });
       if (errors.length) throw errors[0];
       await new Promise((resolve, reject) => {
         encoder.stdin.write(Buffer.from(png, 'base64'), error => error ? reject(error) : resolve());
