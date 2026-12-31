@@ -77,7 +77,7 @@ def card(track):
     status = f'Playing · {now:%H:%M} WIB' if playing else 'Playback idle'
     bars = []
     for i in range(39):
-        height = 5 + int(51 * abs(sin(i*.47) * cos(i*.16))) if playing else 4
+        height = 5 + int((51 if playing else 13) * abs(sin(i*.47) * cos(i*.16)))
         bars.append(f'<rect x="{654+i*6}" y="{94-height/2}" width="3" height="{height}" '
                     f'rx="1.5" style="animation-delay:-{i*.13:.2f}s"/>')
     rings = ''.join(f'<circle r="{r}" fill="none" stroke="#8baace" opacity=".21"/>' for r in range(38, 72, 5))
@@ -87,6 +87,8 @@ def card(track):
 <style>
 @media(prefers-reduced-motion:no-preference){{
  .playing #bars rect{{transform-origin:center;transform-box:fill-box;animation:pulse .72s ease-in-out infinite alternate}}
+ .idle #grooves{{animation:spin 26s linear infinite}}
+ .idle #bars rect{{transform-origin:center;transform-box:fill-box;animation:pulse 2.5s ease-in-out infinite alternate}}
  .playing #grooves{{animation:spin 8s linear infinite}}
  #stars{{animation:glow 3s ease-in-out infinite alternate}}
  @keyframes glow{{to{{opacity:.42}}}}
