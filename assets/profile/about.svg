@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 158" width="920" height="158" font-family="ui-monospace,monospace">
+<title>About Syarif</title>
+<defs>
+<linearGradient id="night"><stop stop-color="#101c2b"/><stop offset="1" stop-color="#0a1527"/></linearGradient>
+<radialGradient id="sea"><stop stop-color="#195372" stop-opacity=".55"/><stop offset="1" stop-color="#102137" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#70ccee" opacity=".19"/></pattern>
+</defs>
+<style>@media(prefers-reduced-motion:no-preference){
+#school{animation:drift 7s ease-in-out infinite alternate}
+#cursor{animation:blink 1.2s steps(2,end) infinite}
+@keyframes drift{to{transform:translate(-32px,5px)}}
+@keyframes blink{50%{opacity:0}}}</style>
+<rect x=".5" y=".5" width="919" height="157" rx="12" fill="url(#night)" stroke="#273d53"/>
+<ellipse cx="788" cy="79" rx="130" ry="79" fill="url(#sea)"/>
+<rect x="675" y="8" width="229" height="142" fill="url(#dots)"/>
+<g font-size="18">
+<text x="25" y="34" fill="#79dfcf">❯ <tspan fill="#aec9eb">cat about.md</tspan></text>
+<path id="cursor" stroke="#79dfcf" stroke-width="3" d="M183 37h11"/>
+<text x="25" y="72" fill="#eff6ff" font-size="22" font-weight="bold">Syarif <tspan fill="#80a9cd" font-size="17" font-weight="normal">/ Software Engineer · Indonesia</tspan></text>
+<text x="25" y="107" fill="#c6d8ec">I build web and desktop apps, automate tests, and run</text>
+<text x="25" y="133" fill="#c6d8ec">self-hosted services in my Linux home lab.</text>
+</g>
+<g id="school" fill="#88dcd8" font-size="19">
+<text x="746" y="78">&lt;°)))&gt;&lt;</text>
+<text x="837" y="49" font-size="13" fill="#91b9e3">&lt;°))&gt;&lt;</text>
+<text x="814" y="112" font-size="14" fill="#bbace6">&lt;°))&gt;&lt;</text>
+<text x="714" y="52" font-size="14">°</text><text x="735" y="67" font-size="12">·</text>
+</g>
+</svg>

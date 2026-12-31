@@ -34,7 +34,7 @@ THEMES = {
                   levels=["#9be9a8", "#40c463", "#30a14e", "#216e39"]),
 }
 
-CELL, GAP = 11, 3
+CELL, GAP = 13, 1
 STEP = CELL + GAP
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 UA = {"User-Agent": "Mozilla/5.0 (profile test-report)"}
@@ -82,8 +82,8 @@ def recent(items, n=3):
 
 
 def render(login, weeks, t):
-    x0, y0 = 102, 112
-    width = x0 + max(53, len(weeks)) * STEP + 92
+    x0, y0 = 70, 112
+    width = x0 + max(53, len(weeks)) * STEP + 60
     dark = t is THEMES["dark"]
     surface, deep, ink, muted, current = (
         ("#0c0d10", "#08182b", "#f3f2fa", "#b9c9df", "#4baebc") if dark else
@@ -161,7 +161,7 @@ def render(login, weeks, t):
             out.append(f'<g><title>{day["date"]}: {day["contributionCount"]} contributions</title>'
                        f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{palette[index]}" '
                        f'stroke="{muted}" stroke-opacity=".3" stroke-width=".6"/>'
-                       f'<text x="{x + CELL / 2}" y="{y + 8}" fill="{foreground}">{glyphs[index]}</text></g>')
+                       f'<text x="{x + CELL / 2}" y="{y + 10}" fill="{foreground}">{glyphs[index]}</text></g>')
     out.append('</g>')
     for i, color in enumerate(palette):
         out.append(f'<rect x="{lx + i * STEP}" y="254" width="{CELL}" height="{CELL}" rx="2.5" fill="{color}"/>')
@@ -232,10 +232,11 @@ if __name__ == "__main__":
     weeks = fetch(login, os.environ["GITHUB_TOKEN"])
     anime = fetch_anime(mal_user)
     covers = [cover(a["anime_image_path"]) for a in recent(anime)]
-    from profile_panels import achievements, repo_map, repositories
+    from profile_panels import achievements, activity_chart, repo_map, repositories
     os.makedirs(out_dir, exist_ok=True)
     repos = repositories(login)
     Path(out_dir, "repositories.svg").write_text(repo_map(repos))
+    Path(out_dir, "activity.svg").write_text(activity_chart(weeks, repos))
     Path(out_dir, "achievements.svg").write_text(achievements(weeks, repos, datetime.now(timezone.utc)))
     if os.environ.get("RENDER_CONTRIBUTIONS_ANIMATION") == "1":
         calendar = [

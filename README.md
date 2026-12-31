@@ -1,42 +1,51 @@
 <a name="top"></a>
 
-<img width="100%" src="assets/profile/hero.gif" alt="Syharipf — Software Engineer">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero.png">
+  <img width="100%" src="assets/profile/hero.gif" alt="Syharipf — Software Engineer">
+</picture>
 
-<p align="center">I automate web and API tests, measure performance under load, and build tools for release decisions.</p>
+<picture>
+  <source media="(max-width: 540px)" srcset="assets/profile/about-mobile.svg">
+  <img width="100%" src="assets/profile/about.svg" alt="Syarif, Software Engineer in Indonesia. I build web and desktop apps, automate tests, and run self-hosted services in my Linux home lab.">
+</picture>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/syharipf/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-21262D?style=flat&amp;logo=linkedin&amp;logoColor=7EBBFF"></a>
-  <a href="https://www.instagram.com/syharipf/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-21262D?style=flat&amp;logo=instagram&amp;logoColor=F397BC"></a>
-  <a href="https://myanimelist.net/profile/Syharipf"><img alt="MyAnimeList" src="https://img.shields.io/badge/MyAnimeList-21262D?style=flat&amp;logo=myanimelist&amp;logoColor=95ADFF"></a>
+  <a href="https://www.linkedin.com/in/syharipf/"><img alt="LinkedIn" src="assets/profile/linkedin.svg"></a>
+  <a href="https://www.instagram.com/syharipf/"><img alt="Instagram" src="assets/profile/instagram.svg"></a>
+  <a href="https://myanimelist.net/profile/Syharipf"><img alt="MyAnimeList" src="assets/profile/myanimelist.svg"></a>
 </p>
 
-<div align="center">
+<p align="center">
+  <a href="#featured-projects"><img src="assets/profile/nav-projects.svg" alt="Projects"></a>
+  <a href="#tech-stack"><img src="assets/profile/nav-stack.svg" alt="Stack"></a>
+  <a href="#coding-timeline"><img src="assets/profile/nav-timeline.svg" alt="Timeline"></a>
+  <a href="#github-activity"><img src="assets/profile/nav-activity.svg" alt="Activity"></a>
+  <a href="#now-playing"><img src="assets/profile/nav-music.svg" alt="Music"></a>
+  <a href="#after-hours"><img src="assets/profile/nav-anime.svg" alt="Anime"></a>
+</p>
 
-[Projects](#featured-projects) &nbsp; · &nbsp; [Tech stack](#tech-stack) &nbsp; · &nbsp; [Timeline](#coding-timeline) &nbsp; · &nbsp; [Activity](#github-activity) &nbsp; · &nbsp; [Music](#now-playing) &nbsp; · &nbsp; [Anime](#after-hours)
+<a name="featured-projects"></a>
 
-</div>
-
-## Featured projects
+## `01`  Featured projects
 
 <table>
 <tr>
-<td width="68%" rowspan="2" valign="top">
+<td width="69%" rowspan="2" valign="top">
 <a href="https://github.com/syharipf/Probem">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/probem.png">
-    <img width="100%" src="assets/projects/probem-card.svg" alt="Probem demo project showing the dashboard, requirements, and traceability matrix">
+    <img width="100%" src="assets/projects/probem-card.svg" alt="Probem desktop app showing the dashboard, requirements, and traceability matrix">
   </picture>
 </a>
-<p><a href="https://github.com/syharipf/Probem">Probem ↗</a> · <a href="assets/projects/probem.webp">Demo</a> · <a href="https://github.com/syharipf/Probem/blob/main/docs/hosting.md">Hosting guide</a></p>
 </td>
-<td width="32%" valign="top">
+<td width="31%" valign="top">
 <a href="https://ujiksr.ksrpmitelkom.web.id/about">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/ujiksr.png">
     <img width="100%" src="assets/projects/ujiksr-card.svg" alt="UjiKSR exam builder tour">
   </picture>
 </a>
-<p><a href="https://ujiksr.ksrpmitelkom.web.id/about">UjiKSR ↗</a> · <a href="assets/projects/ujiksr.webp">Demo</a></p>
 </td>
 </tr>
 <tr>
@@ -47,14 +56,13 @@
     <img width="100%" src="assets/projects/ksr-profile-card.svg" alt="Opening sequence on the KSR PMI Telkom website">
   </picture>
 </a>
-<p><a href="https://ksrpmitelkom.web.id/">KSR PMI Telkom ↗</a> · <a href="assets/projects/ksr-profile.webp">Demo</a></p>
 </td>
 </tr>
 </table>
 
-[All repositories →](https://github.com/syharipf?tab=repositories)
+<a name="tech-stack"></a>
 
-## Tech stack
+## `02`  Tech stack
 
 [![syharipf@SE — QA, development, CachyOS and home lab tools](assets/profile/fastfetch.svg)](assets/profile/fastfetch.svg)
 
@@ -75,36 +83,50 @@
 
 </details>
 
-## Coding timeline
+<a name="coding-timeline"></a>
+
+## `03`  Coding timeline
 
 [![Coding timeline, public repositories by language and latest pushes](https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/repositories.svg)](https://github.com/syharipf?tab=repositories)
 
-[Go](https://github.com/syharipf/Golang_Project) · [Java](https://github.com/syharipf/Tubes_DPBO) · [Home lab](https://github.com/syharipf/self-hosted-pihole) · [Sudoku Battle](https://github.com/syharipf/Sudoku-Battle) · [Laut ASCII](https://github.com/syharipf/ocean-ascii) · [Probem](https://github.com/syharipf/Probem)
+[Browse repositories ↗](https://github.com/syharipf?tab=repositories)
 
 [![Contributions, active days, longest streak, original public repositories and update time in WIB](https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/achievements.svg)](https://time.is/Jakarta)
 
-## GitHub activity
+<a name="github-activity"></a>
+
+## `04`  GitHub activity
 
 <img width="100%" src="assets/profile/activity-bar.svg" alt="">
 
+[![Primary languages of public non-fork repositories and contributions by weekday](https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/activity.svg)](https://github.com/syharipf?tab=repositories)
+
+<details>
+<summary>Commits by hour · WIB</summary>
+
 <p align="center">
-  <a href="https://github.com/syharipf?tab=repositories"><img width="49%" alt="Top languages by repository" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=syharipf&amp;theme=tokyonight&amp;utcOffset=7&amp;bg_color=091A2E&amp;border_color=346079&amp;title_color=62EDBE&amp;text_color=C2D8E8&amp;chart_color=57DDE7&amp;animation=draw"></a>
-  <a href="https://github.com/syharipf?tab=overview"><img width="49%" alt="Commits by hour in Western Indonesian Time (UTC+7)" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=syharipf&amp;theme=tokyonight&amp;utcOffset=7&amp;bg_color=091A2E&amp;border_color=346079&amp;title_color=62EDBE&amp;text_color=C2D8E8&amp;chart_color=57DDE7&amp;animation=draw"></a>
+  <a href="https://github.com/syharipf?tab=overview"><img width="100%" alt="Commits by hour in Western Indonesian Time (UTC+7)" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=syharipf&amp;theme=tokyonight&amp;utcOffset=7&amp;bg_color=091A2E&amp;border_color=346079&amp;title_color=62EDBE&amp;text_color=C2D8E8&amp;chart_color=57DDE7&amp;animation=draw"></a>
 </p>
+
+</details>
 
 <a href="https://github.com/syharipf/syharipf/blob/main/scripts/contributions.html">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
-  <img alt="My GitHub contributions under an ASCII reef. Open the calendar source." src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
+  <img width="100%" alt="My GitHub contributions under an ASCII reef. Open the calendar source." src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
 </picture>
 </a>
 
-## Now playing
+<a name="now-playing"></a>
+
+## `05`  Now playing
 
 [![YouTube Music playback status](https://raw.githubusercontent.com/syharipf/syharipf/music-output/assets/profile/music.svg)](https://music.youtube.com/playlist?list=PLPLWXKh-npBB966FhYDCgFB6ZNM7W0aiO)
 
-## After hours
+<a name="after-hours"></a>
+
+## `06`  After hours
 
 <a href="https://myanimelist.net/profile/Syharipf">
   <picture>

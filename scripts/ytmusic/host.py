@@ -7,44 +7,83 @@ import json
 import struct
 import subprocess
 import sys
-import textwrap
+from unicodedata import east_asian_width, combining
+from math import sin, cos
 
 REPO = 'repos/Syharipf/syharipf'
 BRANCH = 'music-output'
 FILE = f'{REPO}/contents/assets/profile/music.svg'
 
 
+def fit_line(text, limit):
+    width = 0
+    for i, char in enumerate(text):
+        width += 0 if combining(char) else 2 if east_asian_width(char) in ('W', 'F') else 1
+        if width > limit:
+            return text[:i].rstrip() + '…'
+    return text
+
+
 def card(track):
     title = ' '.join(track.get('title', '').split())
     artist = ' '.join(track.get('artist', '').split())
-    if not title or not artist:
-        title, artist = 'Playback idle', 'Open my YouTube Music playlist'
-    else:
-        now = datetime.now(timezone(timedelta(hours=7)))
-        artist = f'{textwrap.shorten(artist, 31, placeholder="…")} · {now:%d %b %H:%M} WIB'
+    playing = bool(title and artist)
+    now = datetime.now(timezone(timedelta(hours=7)))
+    if not playing:
+        title, artist = 'My playlist', 'Open on YouTube Music ↗'
+    status = f'Playing · {now:%H:%M} WIB' if playing else 'Playback idle'
     bars = []
-    for i, height in enumerate([16, 28, 50, 32, 19, 42, 68, 53, 26, 40, 18, 30, 14]):
-        bars.append(f'<rect x="{722 + i * 11}" y="{86-height/2}" width="6" height="{height}" '
-                    f'rx="3" style="animation-delay:-{i*.17:.2f}s"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="172" viewBox="0 0 920 172" font-family="monospace">
-<title>YouTube Music · {escape(title)}</title>
-<style>@media(prefers-reduced-motion:no-preference){{g rect{{transform-origin:center;transform-box:fill-box;animation:pulse 1s ease-in-out infinite alternate}} @keyframes pulse{{to{{transform:scaleY(.36)}}}}}}</style>
+    for i in range(39):
+        height = 5 + int(51 * abs(sin(i*.47) * cos(i*.16))) if playing else 4
+        bars.append(f'<rect x="{654+i*6}" y="{94-height/2}" width="3" height="{height}" '
+                    f'rx="1.5" style="animation-delay:-{i*.13:.2f}s"/>')
+    rings = ''.join(f'<circle r="{r}" fill="none" stroke="#8baace" opacity=".21"/>' for r in range(38, 72, 5))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="190" viewBox="0 0 920 190"
+  font-family="ui-monospace,monospace" class="{'playing' if playing else 'idle'}">
+<title>YouTube Music · {escape(title)} · {escape(artist)}</title>
+<style>
+@media(prefers-reduced-motion:no-preference){{
+ .playing #bars rect{{transform-origin:center;transform-box:fill-box;animation:pulse .72s ease-in-out infinite alternate}}
+ .playing #grooves{{animation:spin 8s linear infinite}}
+ #stars{{animation:glow 3s ease-in-out infinite alternate}}
+ @keyframes glow{{to{{opacity:.42}}}}
+ @keyframes spin{{to{{transform:rotate(360deg)}}}}
+ @keyframes pulse{{to{{transform:scaleY(.26)}}}}
+}}
+</style>
 <defs>
-  <linearGradient id="case"><stop stop-color="#192140"/><stop offset="1" stop-color="#082839"/></linearGradient>
-  <radialGradient id="disc"><stop stop-color="#252747"/><stop offset=".8" stop-color="#090e20"/><stop offset="1" stop-color="#21355a"/></radialGradient>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101b30"/><stop offset="1" stop-color="#081321"/></linearGradient>
+ <linearGradient id="signal"><stop stop-color="#6ae3ce"/><stop offset="1" stop-color="#b3a4ee"/></linearGradient>
+ <linearGradient id="wax" x2=".8" y2="1"><stop stop-color="#304967"/><stop offset=".5" stop-color="#0b1121"/><stop offset="1" stop-color="#1e3656"/></linearGradient>
+ <pattern id="sea" width="104" height="23" patternUnits="userSpaceOnUse">
+  <text y="10" font-size="11" fill="#578cb0">-- ·  ~_  .  --</text>
+  <text y="21" font-size="10" fill="#427795">  .──   _   · ─</text>
+ </pattern>
+ <clipPath id="info"><rect x="205" width="430" height="190"/></clipPath>
 </defs>
-<path d="M86 0H892L920 28V144L892 172H86A86 86 0 0 1 86 0" fill="url(#case)"/>
-<g transform="translate(86 86)">
-  <circle r="76" fill="url(#disc)" stroke="#577193"/>
-  <circle r="63" fill="none" stroke="#8d8ebc" stroke-width="13" stroke-dasharray="1 4" opacity=".32"/>
-  <circle r="49" fill="none" stroke="#464d76"/>
-  <circle r="31" fill="#e27a9d"/><circle r="22" fill="#0d1730"/>
-  <path d="M-6 -11L12 0L-6 11Z" fill="#fff"/>
+<rect x=".5" y=".5" width="919" height="189" rx="12" fill="url(#night)" stroke="#273e58"/>
+<path d="M1 146Q112 129 250 164T560 160T919 137V178Q919 189 907 189H13Q1 189 1 178Z" fill="url(#sea)" opacity=".47"/>
+<g transform="translate(99 95)">
+ <circle r="79" fill="url(#wax)" stroke="#466584"/>
+ <g id="grooves">{rings}
+  <path d="M-64 -18A67 67 0 0 1 -35 -57M62 22A66 66 0 0 1 39 53" stroke="#accde8" opacity=".65" fill="none" stroke-width="2"/>
+  <text x="-9" y="-47" fill="#80dfd5" font-size="12">+ ·</text>
+ </g>
+ <circle r="33" fill="#284b65"/><circle r="23" fill="#101c2c"/>
+ <path d="M-12 -4q12 -13 24 0M-12 5q12 13 24 0" fill="none" stroke="#85ded6" stroke-width="2"/>
+ <circle r="3" fill="#d4eafa"/>
 </g>
-<text x="190" y="47" fill="#79ebd8" font-size="16">❯ YouTube Music</text>
-<text x="190" y="94" fill="#edf5ff" font-weight="bold" font-size="23">{escape(title[:34] + ('…' if len(title)>34 else ''))}</text>
-<text x="190" y="130" fill="#a8bfdb" font-size="15">{escape(artist[:54])}</text>
-<g fill="#b591ef">{''.join(bars)}</g></svg>'''
+<g clip-path="url(#info)">
+ <circle cx="219" cy="44" r="12" fill="#ee657a"/><circle cx="219" cy="44" r="8" fill="none" stroke="#fff"/>
+ <path d="M217 40l6 4-6 4Z" fill="#fff"/>
+ <text x="241" y="50" fill="#c1d7ed" font-size="17">YouTube Music</text>
+ <text x="206" y="100" fill="#eff6ff" font-size="26" font-weight="700">{escape(fit_line(title, 25))}</text>
+ <text x="207" y="134" fill="#94cbd5" font-size="17">{escape(fit_line(artist, 38))}</text>
+</g>
+<g id="stars" fill="#86aecd" font-size="15"><text x="656" y="44">✦</text><text x="851" y="35">· +</text><text x="803" y="59">·</text></g>
+<g id="bars" fill="url(#signal)">{''.join(bars)}</g>
+<text x="770" y="147" text-anchor="middle" fill="#a6bad1" font-size="15">{status}</text>
+</svg>'''
 
 
 def api(endpoint, payload=None):

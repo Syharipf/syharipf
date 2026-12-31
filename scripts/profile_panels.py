@@ -66,22 +66,20 @@ def panel(title, height, background=None, texture_height=253):
 def repo_map(repos):
     out = panel('Coding timeline and public repository constellation', 490, 'reef.webp')
     out.append("""<text x="32" y="42" fill="#98f4e7">~/projects</text>
-        <text x="29" y="85" font-family="system-ui" font-weight="700" font-size="35">From Go to Probem</text>
-        <text x="32" y="113" fill="#b7d1e3">Selected public projects by creation date</text>
+        <text x="29" y="85" font-family="system-ui" font-weight="700" font-size="35">Recent projects</text>
+        <text x="32" y="113" fill="#b7d1e3">Newest public repositories · forks excluded</text>
         <path d="M0 220 Q190 153 396 226 T920 200 V490 H0Z" fill="#071427" opacity=".85" clip-path="url(#hull)"/>
         <path class="flow" d="M-20 194 Q31 158 82 158 C155 158 160 200 233 200 S311 158 384 158 S462 200 535 200 S613 158 686 158 S764 200 837 200 Q890 200 933 166"
               stroke="url(#trail)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>""")
-    milestones = [('Golang_Project', 'Go'), ('Tubes_DPBO', 'Java'), ('self-hosted-pihole', 'Home lab'),
-                  ('Sudoku-Battle', 'Sudoku Battle'), ('ocean-ascii', 'Laut ASCII'), ('Probem', 'Probem')]
-    created = {repo['name']: repo['created_at'] for repo in repos}
-    for i, (name, label) in enumerate(milestones):
-        if name not in created:
-            continue
-        date = datetime.fromisoformat(created[name]).strftime('%b %Y')
+    milestones = sorted(repos, key=lambda r: (r['created_at'], r['name']))[-6:]
+    for i, repo in enumerate(milestones):
+        name = repo['name']
+        label = escape(name if len(name) <= 16 else name[:15] + '…')
+        date = datetime.fromisoformat(repo['created_at']).strftime('%d %b %Y')
         x, y = 82 + i * 151, 200 if i % 2 else 158
-        out.append(f'<g transform="translate({x} {y})" text-anchor="middle">'
+        out.append(f'<g transform="translate({x} {y})" text-anchor="middle"><title>{escape(name)}</title>'
                    '<circle r="12" fill="#8adcee" opacity=".2"/><circle r="5" fill="#a4f6ef"/>'
-                   f'<text y="30" font-weight="bold">{label}</text>'
+                   f'<text y="30" font-size="14" font-weight="bold">{label}</text>'
                    f'<text y="50" font-size="14" fill="#a7bed7">{date}</text></g>')
     out.append('''<path d="M28 274H892" stroke="#315068"/>
         <g fill="#8de6d9" font-size="16"><text x="28" y="306">Repository constellation</text>
@@ -132,7 +130,7 @@ def achievements(weeks, repos, now):
           <circle r="4" fill="#e7ffff"/>
         </g>
         <text x="89" y="181" text-anchor="middle">{local:%H:%M} WIB</text>
-        <text x="188" y="40" fill="#8ce4d6">Personal achievements</text>
+        <text x="188" y="40" fill="#8ce4d6">GitHub activity · calendar snapshot</text>
         <text x="889" y="40" text-anchor="end" fill="#aec8db">Updated {local:%d %b %Y}</text>
         <path d="M188 145H890" stroke="#315068"/>
         <text x="188" y="176" fill="#aec8db">Contribution period · {days[0]["date"]} — {days[-1]["date"]}</text>''')
@@ -140,4 +138,50 @@ def achievements(weeks, repos, now):
         out.append(f'<g transform="translate({188+i*180} 0)">'
                    f'<text y="99" font-size="39" font-weight="bold" fill="{COLORS[i]}">{value:,}</text>'
                    f'<text y="126">{label}</text></g>')
+    return ''.join(out) + '</svg>'
+
+
+def activity_chart(weeks, repos):
+    out = panel('Public repositories by primary language and contributions by weekday', 258)
+    out.append("""<style>@media(prefers-reduced-motion:no-preference){
+        .bar{transform-box:fill-box;transform-origin:bottom;animation:rise .9s ease-out}
+        @keyframes rise{from{transform:scaleY(0)}}
+        .arc{animation:reveal 1.2s ease-out}
+        @keyframes reveal{from{opacity:0;stroke-dashoffset:100}}
+        }</style>
+        <path d="M460 30V228" stroke="#315068"/>
+        <g font-size="19" font-weight="bold" fill="#98f4e7">
+          <text x="30" y="42">Languages by repository</text>
+          <text x="492" y="42">Contributions by weekday</text>
+        </g>""")
+    counts = Counter(r['language'] for r in repos if r['language'])
+    total = sum(counts.values())
+    groups = counts.most_common(5)
+    rest = total - sum(n for _, n in groups)
+    if rest:
+        groups.append(('Other', rest))
+    offset = 0
+    for i, (name, n) in enumerate(groups):
+        color = (COLORS + ['#8195b4'])[i]
+        share = 100 * n / total
+        out.append(f'<circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="{color}" '
+                   f'stroke-width="15" pathLength="100" stroke-dasharray="{share*.97} 100" '
+                   f'stroke-dashoffset="{-offset}" transform="rotate(-90 114 146)"/>'
+                   f'<g transform="translate(218 {83+26*i})" fill="{color}">'
+                   f'<circle cy="-5" r="4"/><text x="14">{escape(name[:14])}</text>'
+                   f'<text x="210" text-anchor="end">{share:.1f}%</text></g>')
+        offset += share
+    out.append(f'<text x="114" y="146" font-size="29" text-anchor="middle">{total}</text>'
+               '<text x="114" y="168" text-anchor="middle" fill="#abc4dc">repos</text>')
+    values = [0] * 7
+    for week in weeks:
+        for day in week['contributionDays']:
+            values[datetime.fromisoformat(day['date']).weekday()] += day['contributionCount']
+    for i, label in enumerate('Mon Tue Wed Thu Fri Sat Sun'.split()):
+        height = 114 * values[i] / (max(values) or 1)
+        out.append(f'<g transform="translate({519+i*56} 0)" text-anchor="middle">'
+                   f'<rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/>'
+                   f'<rect class="bar" x="-15" y="{203-height}" width="30" height="{height}" '
+                   f'rx="5" fill="url(#trail)"/><text y="{193-height}">{values[i]}</text>'
+                   f'<text y="231" fill="#abc4dc">{label}</text></g>')
     return ''.join(out) + '</svg>'

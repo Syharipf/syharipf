@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="48" viewBox="0 0 126 48">
+<title>Timeline</title>
+<path d="M1 42H125" stroke="#34475c"/>
+<path d="M16 42h18" stroke="#7dd6cd" stroke-width="2"/>
+<path transform="translate(16 12) scale(.75)" d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9 M12 7v5l4 2" fill="none" stroke="#88d5cf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="26" fill="#d3e4f6" font-family="monospace" font-size="14">Timeline</text>
+</svg>

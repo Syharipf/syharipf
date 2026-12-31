@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="48" viewBox="0 0 126 48">
+<title>Anime</title>
+<path d="M1 42H125" stroke="#34475c"/>
+<path d="M29 42h18" stroke="#7dd6cd" stroke-width="2"/>
+<path transform="translate(29 12) scale(.75)" d="M3 5h18v14H3z M10 9v6l5-3z" fill="none" stroke="#88d5cf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="55" y="26" fill="#d3e4f6" font-family="monospace" font-size="14">Anime</text>
+</svg>

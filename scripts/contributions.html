@@ -12,7 +12,8 @@ let seed=321
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
 // Preserve the reference scene’s plankton seed after its 365 simulated days.
 for(let i=0;i<365;i++)rand()
-const X=i=>132+17*calendar[i].column,Y=i=>83+17*calendar[i].row
+const step=20, originX=60, originY=74
+const X=i=>originX+step*calendar[i].column,Y=i=>originY+step*calendar[i].row
 
 window.setCalendar = data => {
  calendar=data
@@ -25,9 +26,9 @@ window.renderFrame = seconds => {
  g.save();g.translate(0,40);draw();g.restore()
  g.font='550 18px system-ui';g.fillStyle='#f3f2fa';g.textAlign='left';g.textBaseline='middle'
  g.fillText('GitHub contributions',12,19)
- g.font='13px system-ui';g.fillStyle='#bae6df'
+ g.font='500 15px system-ui';g.fillStyle='#bae6df'
  g.fillText(days.reduce((a,b)=>a+b,0).toLocaleString('en')+' contributions across '+days.filter(Boolean).length+' active days',12,322)
- g.fillStyle='#b9bace';g.fillText('Less',984,322);g.fillText('More',1101,322)
+ g.fillStyle='#b9bace';g.fillText('Less',980,322);g.fillText('More',1100,322)
  colors.forEach((color,i)=>{g.fillStyle=color;g.beginPath();g.roundRect(1018+i*15,316,11,11,2);g.fill()})
  g.strokeStyle='#282831';g.lineWidth=1;g.beginPath();g.moveTo(0,39);g.lineTo(1148,39);g.moveTo(0,307);g.lineTo(1148,307);g.stroke()
 
@@ -208,7 +209,7 @@ function seaTurtle(x,y){
 // A colony follows a continuous track. Its bells contract in succession.
 // Blend nearby days so crossing a tile edge never causes a sudden flash.
 function activityAt(x,y){
- const col=(x-132)/17,row=(y-83)/17
+ const col=(x-originX)/step,row=(y-originY)/step
  const left=Math.floor(col),top=Math.floor(row)
  let strength=0
  for(let c=left;c<=left+1;c++)for(let r=top;r<=top+1;r++){
@@ -288,21 +289,21 @@ function siphonophore(){
 }
 function tile(v,i){
  const x=X(i),y=Y(i),level=v?Math.min(4,Math.ceil(v/2.5)):0
- g.beginPath();g.roundRect(x-7,y-7,14,14,3)
+ g.beginPath();g.roundRect(x-9,y-9,18,18,3)
  g.fillStyle=colors[level];g.fill()
  g.lineWidth=.8;g.strokeStyle=v?'#b8a3d333':'#599db32a';g.stroke()
  if(!v){dot(x,y,.77,'#47677e');return}
  const glint=Math.min(1,v/8)*Math.max(0,cos(t*1.65-x*.019-y*.035))**14
- g.fillStyle='rgba(255,255,255,'+(.06+.22*glint)+')';g.fillRect(x-4,y-6,8,1)
+ g.fillStyle='rgba(255,255,255,'+(.06+.22*glint)+')';g.fillRect(x-5,y-8,10,1)
  g.fillStyle='#c6abdf99'
- g.font='bold 10px monospace';g.textAlign='center';g.fillText(['','.','+','*','#'][level],x,y+3)
+ g.font='bold 12px monospace';g.textAlign='center';g.fillText(['','.','+','*','#'][level],x,y+4)
  g.textAlign='left'
 }
 
 function draw(){
  g.clearRect(0,0,1148,266)
  water()
- g.save();g.beginPath();g.rect(0,0,1148,266);g.rect(121,73,906,122);g.clip('evenodd')
+ g.save();g.beginPath();g.rect(0,0,1148,266);g.rect(originX-10,originY-10,(calendar.at(-1).column+1)*step,7*step);g.clip('evenodd')
  sparks()
  jelly(326,24,.92,1,true);jelly(376,22,.54,4,false);jelly(817,224,.94,3,false);jelly(856,229,.65,2,true)
  humpback(627,27);seaTurtle(431,229)
@@ -322,18 +323,22 @@ function draw(){
  arm([[1180,45],[1050,-1],[1101,239],[1021,236],[958,234],[952,244],[901,244]],22,3,1,88)
  arm([[1160,183],[1061,174],[1184,11],[1015,24],[963,29],[949,14],[907,14]],14,5,-1,65)
  g.restore()
- g.font='12px system-ui';g.fillStyle='#ced8eb'
+ g.font='600 15px system-ui';g.fillStyle='#e2eafa'
  let previousMonth,lastColumn=-3
  for(const [i,day] of calendar.entries()){
   const month=day.date.slice(0,7)
   if(month!==previousMonth&&day.column-lastColumn>=3){
    const label=new Date(day.date+'T00:00Z').toLocaleString('en',{month:'short',timeZone:'UTC'})
-   g.fillText(label,X(i)-6,62)
+   g.lineWidth=3;g.strokeStyle='#071427';g.strokeText(label,X(i)-8,58)
+   g.fillText(label,X(i)-8,58)
    lastColumn=day.column
    previousMonth=month
   }
  }
- ;['Mon','Wed','Fri'].forEach((s,j)=>g.fillText(s,80,104+j*34))
+ ;['Mon','Wed','Fri'].forEach((s,j)=>{
+  const y=originY+(1+2*j)*step+5
+  g.strokeText(s,14,y);g.fillText(s,14,y)
+ })
  days.forEach(tile)
  {
   const u=(t%48)/48,x=574-442*cos(2*Math.PI*u)

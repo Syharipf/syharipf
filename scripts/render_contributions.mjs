@@ -24,7 +24,7 @@ try {
 
   const encoder = spawn('ffmpeg', [
     '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps),
-    '-c:v', 'png', '-i', '-', '-an', '-c:v', 'libwebp_anim', '-quality', '55',
+    '-c:v', 'png', '-i', '-', '-an', '-c:v', 'libwebp_anim', '-quality', '75',
     '-loop', '0', join(directory, 'contributions.webp'),
   ], { stdio: ['pipe', 'ignore', 'inherit'] });
   const encoded = once(encoder, 'exit');
@@ -37,8 +37,8 @@ try {
       const png = await page.evaluate(({ time, restart, blend }) => {
         const source = document.querySelector('canvas');
         const output = document.createElement('canvas');
-        output.width = 920;
-        output.height = 271;
+        output.width = source.width;
+        output.height = source.height;
         const context = output.getContext('2d');
         window.renderFrame(time);
         context.drawImage(source, 0, 0, output.width, output.height);

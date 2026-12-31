@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 167" width="360" height="167" font-family="ui-monospace,monospace">
+<title>About Syarif</title>
+<rect x=".5" y=".5" width="359" height="166" rx="10" fill="#101c2b" stroke="#273d53"/>
+<g font-size="13" fill="#c6d8ec">
+<text x="15" y="25" fill="#79dfcf">❯ cat about.md _</text>
+<text x="278" y="25" fill="#88dcd8">&lt;°)))&gt;&lt;</text>
+<text x="15" y="53" fill="#eff6ff" font-size="19" font-weight="bold">Syarif</text>
+<text x="15" y="74" fill="#92b8df">Software Engineer · Indonesia</text>
+<text x="15" y="102">I build web and desktop apps, automate</text>
+<text x="15" y="122">tests, and run self-hosted services in</text>
+<text x="15" y="142">my Linux home lab.</text>
+</g>
+</svg>
