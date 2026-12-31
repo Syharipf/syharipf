@@ -1,128 +1,117 @@
+<a name="top"></a>
+
+<img width="100%" src="assets/profile/hero.gif" alt="Syharipf — Software Engineer">
+
+<p align="center">I automate web and API tests, measure performance under load, and build tools for release decisions.</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/syharipf/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-21262D?style=flat&amp;logo=linkedin&amp;logoColor=7EBBFF"></a>
+  <a href="https://www.instagram.com/syharipf/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-21262D?style=flat&amp;logo=instagram&amp;logoColor=F397BC"></a>
+  <a href="https://myanimelist.net/profile/Syharipf"><img alt="MyAnimeList" src="https://img.shields.io/badge/MyAnimeList-21262D?style=flat&amp;logo=myanimelist&amp;logoColor=95ADFF"></a>
+</p>
+
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=24&duration=2500&pause=700&color=3FB950&center=true&vCenter=true&width=640&lines=%24+qa+run+syarif.spec.ts;%E2%9C%93+QA+Engineer+%E2%80%94+passed;%E2%9C%93+Breaks+things+to+make+them+better;%E2%9C%93+Home+lab+%26+self-hosting+%E2%80%94+passed" alt="Test runner intro" />
-
-<p>
-  <img src="https://img.shields.io/badge/build-passing-3fb950?style=flat-square&labelColor=0d1117" alt="build passing" />
-  <img src="https://img.shields.io/badge/role-QA_Engineer-58a6ff?style=flat-square&labelColor=0d1117" alt="role QA Engineer" />
-  <img src="https://img.shields.io/badge/bugs_found-%E2%88%9E-f85149?style=flat-square&labelColor=0d1117" alt="bugs found infinite" />
-  <img src="https://img.shields.io/badge/coverage-curiosity_100%25-d29922?style=flat-square&labelColor=0d1117" alt="coverage curiosity 100%" />
-  <img src="https://hits.sh/github.com/syharipf.svg?style=flat-square&label=test+runs&color=8b949e&labelColor=0d1117" alt="test runs" />
-</p>
-
-<p>
-  <a href="https://www.instagram.com/syharipf"><img src="https://img.shields.io/badge/Instagram-syharipf-E4405F?style=flat-square&logo=instagram&logoColor=white&labelColor=0d1117" alt="Instagram" /></a>
-  <a href="https://myanimelist.net/profile/Syharipf"><img src="https://img.shields.io/badge/MyAnimeList-Syharipf-2E51A2?style=flat-square&logo=myanimelist&logoColor=white&labelColor=0d1117" alt="MyAnimeList" /></a>
-</p>
+[Projects](#featured-projects) &nbsp; · &nbsp; [Tech stack](#tech-stack) &nbsp; · &nbsp; [Timeline](#coding-timeline) &nbsp; · &nbsp; [Activity](#github-activity) &nbsp; · &nbsp; [Music](#now-playing) &nbsp; · &nbsp; [Anime](#after-hours)
 
 </div>
 
-```diff
-$ qa run profile/syarif.spec.ts
-
-@@ describe("Syarif") @@
-+ ✓ is a QA Engineer
-+ ✓ automates web & API tests (Katalon, Postman)
-+ ✓ load & stress tests with Apache JMeter
-+ ✓ runs a self-hosted home lab on Proxmox VE
-+ ✓ builds side projects in Rust, TypeScript & Go
-- ✗ proves the absence of bugs
--   → Expected: 0 bugs. Received: "Testing shows the presence, not the absence of bugs."
-
-Tests:  5 passed, 1 known limitation, 6 total
-```
-
-## 🧰 Test Environment
-
-**🧪 Testing & QA**
-
-<p>
-  <img src="https://img.shields.io/badge/Katalon-1EE5B3?style=for-the-badge&logo=katalon-studio&logoColor=white" alt="Katalon" />
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
-  <img src="https://img.shields.io/badge/Apache_JMeter-D22128?style=for-the-badge&logo=apache-jmeter&logoColor=white" alt="JMeter" />
-  <img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" alt="Jira" />
-  <img src="https://img.shields.io/badge/Maze-000000?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyTDQgNnYxMmw4IDQgOC00VjZMMTIgMnptNiAxNEwxMiAxOCA2IDE2VjhMMTIgNmw2IDJ2OHoiLz48L3N2Zz4=&logoColor=white" alt="Maze" />
-</p>
-
-**🎛️ Infrastructure & DevOps**
-
-<p>
-  <img src="https://img.shields.io/badge/Arch_Linux-333333?style=for-the-badge&logo=arch-linux&logoColor=1793D1" alt="Arch Linux" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Proxmox_VE-E57000?style=for-the-badge&logo=proxmox&logoColor=white" alt="Proxmox" />
-  <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" alt="GitHub Actions" />
-</p>
-
-**💻 Languages**
-
-<p>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-</p>
-
-## 📦 Test Suites
+## Featured projects
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="https://img.shields.io/badge/PASS-3fb950?style=flat-square" alt="PASS" />
-      <h3><a href="https://github.com/syharipf/Anchoa"><img src="https://raw.githubusercontent.com/syharipf/Anchoa/main/public/logo/svg/anchoa-ikon-app.svg" width="20" height="20" valign="middle" alt="Anchoa" /> Anchoa</a></h3>
-      <p>Linux file manager with a built-in AI/CLI panel. It runs batch file operations from natural language, powered by a local LLM.</p>
-      <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-      <img src="https://img.shields.io/badge/GTK4-4A86CF?style=flat-square&logo=gtk&logoColor=white" alt="GTK4" />
-    </td>
-    <td width="50%" valign="top">
-      <img src="https://img.shields.io/badge/PASS-3fb950?style=flat-square" alt="PASS" />
-      <h3><a href="https://github.com/syharipf/UjiKSR"><img src="https://raw.githubusercontent.com/syharipf/UjiKSR/master/app/icon.svg" width="20" height="20" valign="middle" alt="UjiKSR" /> UjiKSR</a></h3>
-      <p>Anti-cheat pre-test and post-test exam web app for KSR PMI Telkom University. Participants join by QR scan; admins manage sessions, questions and scores.</p>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="https://img.shields.io/badge/PASS-3fb950?style=flat-square" alt="PASS" />
-      <h3><a href="https://github.com/syharipf/Nongle"><img src="https://raw.githubusercontent.com/syharipf/Nongle/main/public/assets/icon.svg" width="20" height="20" valign="middle" alt="Nongle" /> Nongle</a></h3>
-      <p>Zero-dongle presentation hub: turn any smartphone into a presentation clicker, touchpad, and gyro air pointer without apps or USB dongles.</p>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/Bun-000000?style=flat-square&logo=bun&logoColor=white" alt="Bun" />
-    </td>
-    <td width="50%" valign="top">
-      <img src="https://img.shields.io/badge/PASS-3fb950?style=flat-square" alt="PASS" />
-      <h3><a href="https://github.com/syharipf/KSR-PMI-Unit-Telkom"><img src="https://raw.githubusercontent.com/syharipf/KSR-PMI-Unit-Telkom/main/public/media/brand/logo-pmi-resmi.svg" width="20" height="20" valign="middle" alt="KSR PMI Telkom" /> KSR-PMI-Unit-Telkom</a></h3>
-      <p>Official profile site and integrated service portal for KSR PMI Telkom University: emergency medical dispatch, blood donation workflows, and work program catalog.</p>
-      <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-    </td>
-  </tr>
+<tr>
+<td width="68%" rowspan="2" valign="top">
+<a href="https://github.com/syharipf/Probem">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/probem.png">
+    <img width="100%" src="assets/projects/probem-card.svg" alt="Probem demo project showing the dashboard, requirements, and traceability matrix">
+  </picture>
+</a>
+<p><a href="https://github.com/syharipf/Probem">Probem ↗</a> · <a href="assets/projects/probem.webp">Demo</a> · <a href="https://github.com/syharipf/Probem/blob/main/docs/hosting.md">Hosting guide</a></p>
+</td>
+<td width="32%" valign="top">
+<a href="https://ujiksr.ksrpmitelkom.web.id/about">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/ujiksr.png">
+    <img width="100%" src="assets/projects/ujiksr-card.svg" alt="UjiKSR exam builder tour">
+  </picture>
+</a>
+<p><a href="https://ujiksr.ksrpmitelkom.web.id/about">UjiKSR ↗</a> · <a href="assets/projects/ujiksr.webp">Demo</a></p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<a href="https://ksrpmitelkom.web.id/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/projects/ksr-profile.png">
+    <img width="100%" src="assets/projects/ksr-profile-card.svg" alt="Opening sequence on the KSR PMI Telkom website">
+  </picture>
+</a>
+<p><a href="https://ksrpmitelkom.web.id/">KSR PMI Telkom ↗</a> · <a href="assets/projects/ksr-profile.webp">Demo</a></p>
+</td>
+</tr>
 </table>
 
-## 📊 GitHub Contributions
+[All repositories →](https://github.com/syharipf?tab=repositories)
 
+## Tech stack
+
+[![syharipf@SE — QA, development, CachyOS and home lab tools](assets/profile/fastfetch.svg)](assets/profile/fastfetch.svg)
+
+<details>
+<summary>Tech stack in plain text</summary>
+
+**Languages** — TypeScript · Python · Go · Rust · Java · C++
+
+**Application** — React · Next.js · Tauri · Vite · Tailwind CSS · Zod
+
+**Testing** — Katalon · Postman · Jira · Playwright · JMeter · Maze
+
+**Data & tools** — SQLite · Supabase · Bun · Git · GitHub Actions
+
+**Desktop** — CachyOS · niri · Wayland · fish · WezTerm
+
+**Infrastructure** — Proxmox VE · Docker · Cloudflare · Linux
+
+</details>
+
+## Coding timeline
+
+[![Coding timeline, public repositories by language and latest pushes](https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/repositories.svg)](https://github.com/syharipf?tab=repositories)
+
+[Go](https://github.com/syharipf/Golang_Project) · [Java](https://github.com/syharipf/Tubes_DPBO) · [Home lab](https://github.com/syharipf/self-hosted-pihole) · [Sudoku Battle](https://github.com/syharipf/Sudoku-Battle) · [Laut ASCII](https://github.com/syharipf/ocean-ascii) · [Probem](https://github.com/syharipf/Probem)
+
+[![Contributions, active days, longest streak, original public repositories and update time in WIB](https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/achievements.svg)](https://time.is/Jakarta)
+
+## GitHub activity
+
+<img width="100%" src="assets/profile/activity-bar.svg" alt="">
+
+<p align="center">
+  <a href="https://github.com/syharipf?tab=repositories"><img width="49%" alt="Top languages by repository" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=syharipf&amp;theme=tokyonight&amp;utcOffset=7&amp;bg_color=091A2E&amp;border_color=346079&amp;title_color=62EDBE&amp;text_color=C2D8E8&amp;chart_color=57DDE7&amp;animation=draw"></a>
+  <a href="https://github.com/syharipf?tab=overview"><img width="49%" alt="Commits by hour in Western Indonesian Time (UTC+7)" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=syharipf&amp;theme=tokyonight&amp;utcOffset=7&amp;bg_color=091A2E&amp;border_color=346079&amp;title_color=62EDBE&amp;text_color=C2D8E8&amp;chart_color=57DDE7&amp;animation=draw"></a>
+</p>
+
+<a href="https://github.com/syharipf/syharipf/blob/main/scripts/contributions.html">
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/test-report-light.svg">
-  <img alt="GitHub contribution calendar with an underwater ASCII reef and purple activity tiles" src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
+  <img alt="My GitHub contributions under an ASCII reef. Open the calendar source." src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/contributions.webp">
 </picture>
+</a>
 
-## 🎌 Anime Test Suite
+## Now playing
+
+[![YouTube Music playback status](https://raw.githubusercontent.com/syharipf/syharipf/music-output/assets/profile/music.svg)](https://music.youtube.com/playlist?list=PLPLWXKh-npBB966FhYDCgFB6ZNM7W0aiO)
+
+## After hours
 
 <a href="https://myanimelist.net/profile/Syharipf">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/anime-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/anime-light.svg">
-    <img alt="MyAnimeList anime list rendered as a test run: completed passes, watching runs, dropped fails" src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/anime-light.svg">
+    <img width="100%" alt="Recently updated anime, episode progress, ratings and library totals" src="https://raw.githubusercontent.com/syharipf/syharipf/test-report-output/anime-light.svg">
   </picture>
 </a>
 
----
-
-> [!NOTE]
-> **Known limitation:** *"Testing shows the presence, not the absence of bugs."* — Edsger W. Dijkstra
->
-> Building confidence through verification, automation, and continuous improvement.
+[![Back to top](assets/profile/footer.svg)](#top)

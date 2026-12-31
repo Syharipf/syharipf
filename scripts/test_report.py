@@ -12,6 +12,7 @@ import base64
 import html
 import json
 import os
+from pathlib import Path
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -35,7 +36,6 @@ THEMES = {
 
 CELL, GAP = 11, 3
 STEP = CELL + GAP
-WIDTH = 814
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 UA = {"User-Agent": "Mozilla/5.0 (profile test-report)"}
 
@@ -79,27 +79,6 @@ def cover(url):
 
 def recent(items, n=3):
     return sorted(items, key=lambda a: a.get("updated_at") or 0, reverse=True)[:n]
-
-
-def frame(width, height, title, command, t):
-    """Terminal window: background, title bar, and the command line."""
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-           f'viewBox="0 0 {width} {height}" font-family="{FONT}" font-size="12">',
-           f'<title>{html.escape(title)}</title>',
-           f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="8" fill="{t["bg"]}" stroke="{t["border"]}"/>',
-           f'<path d="M.5 32.5V8.5a8 8 0 0 1 8-8h{width - 17}a8 8 0 0 1 8 8v24z" fill="{t["bar"]}" stroke="{t["border"]}"/>']
-    for i, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
-        out.append(f'<circle cx="{20 + i * 16}" cy="16.5" r="5" fill="{c}"/>')
-    out.append(f'<text x="{width / 2}" y="21" text-anchor="middle" fill="{t["muted"]}">{html.escape(title)}</text>')
-    out.append(f'<text x="20" y="58" fill="{t["text"]}"><tspan fill="{t["ok"]}">$</tspan> {html.escape(command)}</text>')
-    return out
-
-
-def fade_in(delay, dur=0.5):
-    """One-shot fade that keeps the element hidden until `delay` seconds."""
-    total = delay + dur
-    return (f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;{delay / total:.3f};1" '
-            f'dur="{total}s" fill="freeze"/>')
 
 
 def render(login, weeks, t):
@@ -191,68 +170,40 @@ def render(login, weeks, t):
 
 
 def render_anime(user, items, covers, t):
-    width, height = WIDTH, 382
-    counts = {code: sum(1 for a in items if a["status"] == code) for code in MAL_STATUS}
-    failed = counts[4]
-    out = frame(width, height, f"anime.spec.ts — {user} @ MyAnimeList",
-                "qa run --suite anime --source myanimelist", t)
-    badge, color = ("FAIL", t["fail"]) if failed else ("PASS", t["ok"])
-    out.append(f'<rect x="20" y="68" width="44" height="18" rx="3" fill="{color}"/>'
-               f'<text x="42" y="81" text-anchor="middle" font-weight="700" fill="{t["badge_text"]}">{badge}</text>'
-               f'<text x="74" y="81" fill="{t["text"]}">profile/<tspan font-weight="700">anime.spec.ts</tspan></text>')
-    out.append(f'<text x="20" y="112" font-size="10" fill="{t["muted"]}">RECENTLY UPDATED</text>')
+    from profile_panels import panel
 
-    # one card per recently updated entry
-    card_w = (width - 40 - 32) // 3
-    for i, (a, img) in enumerate(zip(recent(items), covers)):
-        x, y = 20 + i * (card_w + 16), 122
-        title = a["anime_title_eng"] or a["anime_title"]
-        short = title if len(title) <= 22 else title[:21] + "…"
-        outcome, key, label = MAL_STATUS.get(a["status"], ("todo", "muted", "?"))
-        mark = {"passed": "✓", "running": "▶", "skipped": "○", "failed": "✗"}.get(outcome, "·")
-        seen, total = a["num_watched_episodes"], a["anime_num_episodes"]
-        bar = 136 * min(seen / total, 1) if total else 0
-        score = f'★ {a["score"]}' if a["score"] else "★ –"
-        tx = x + 77
-        out.append(f'<g>{fade_in(0.2 + 0.25 * i)}<title>{html.escape(title)}</title>'
-                   f'<rect x="{x}" y="{y}" width="{card_w}" height="100" rx="6" fill="{t["bar"]}" stroke="{t["border"]}"/>'
-                   f'<image href="{img}" x="{x + 10}" y="{y + 10}" width="57" height="80" preserveAspectRatio="xMidYMid slice"/>'
-                   f'<text x="{tx}" y="{y + 26}" font-weight="700" fill="{t["text"]}">{html.escape(short)}</text>'
-                   f'<text x="{tx}" y="{y + 46}" fill="{t[key]}">{mark} {label}</text>'
-                   f'<rect x="{tx}" y="{y + 56}" width="136" height="6" rx="3" fill="{t["skipped"]}"/>'
-                   f'<rect x="{tx}" y="{y + 56}" width="{bar:.1f}" height="6" rx="3" fill="{t[key]}"/>'
-                   f'<text x="{tx}" y="{y + 82}" fill="{t["muted"]}">ep {seen}/{total or "?"}  {score}</text></g>')
-
-    # stacked outcome bar, grows once
-    bar_w, y = width - 40, 246
-    out.append(f'<clipPath id="grow"><rect x="20" y="{y}" width="{bar_w}" height="10" rx="5">'
-               f'<animate attributeName="width" values="0;0;{bar_w}" keyTimes="0;0.5;1" dur="2s" fill="freeze"/>'
-               f'</rect></clipPath><g clip-path="url(#grow)"><rect x="20" y="{y}" width="{bar_w}" height="10" fill="{t["skipped"]}"/>')
-    x = 20
-    for code, (_, key, _) in MAL_STATUS.items():
-        w = bar_w * counts[code] / len(items) if items else 0
-        out.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="10" fill="{t[key]}"/>')
-        x += w
-    out.append("</g>")
-    legend = " · ".join(f"{o} = {label}" for o, _, label in MAL_STATUS.values())
-    out.append(f'<text x="20" y="{y + 26}" font-size="10" fill="{t["muted"]}">{legend}</text>')
-
-    # jest-style summary
+    counts = {code: sum(a["status"] == code for a in items) for code in MAL_STATUS}
     scores = [a["score"] for a in items if a["score"]]
-    tests = ", ".join(f'<tspan fill="{t[key]}"{" font-weight=\"700\"" if code == 2 else ""}>{counts[code]} {o}</tspan>'
-                      for code, (o, key, _) in MAL_STATUS.items())
-    rows = [
-        ("Tests:", f"{tests}, {len(items)} total"),
-        ("Assertions:", f'{sum(a["num_watched_episodes"] for a in items):,} episodes watched'),
-        ("Mean score:", f"{sum(scores) / len(scores):.2f} / 10 ({len(scores)} rated)" if scores else "–"),
-        ("Ran at:", f'<tspan fill="{t["muted"]}">{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC</tspan>'),
-    ]
-    out.append(f"<g>{fade_in(1.2)}")
-    for i, (label, value) in enumerate(rows):
-        out.append(f'<text x="20" y="{y + 56 + i * 19}" fill="{t["text"]}"><tspan font-weight="700">{label}</tspan>'
-                   f'<tspan x="120">{value}</tspan></text>')
-    out.append("</g></svg>")
-    return "\n".join(out)
+    average = f"{sum(scores) / len(scores):.2f} / 10" if scores else "–"
+    episodes = sum(a["num_watched_episodes"] for a in items)
+    out = panel(f"{user} · MyAnimeList", 388, "anime-reef.webp", 140)
+    out.append(f'''<text x="30" y="38" fill="#7defd8">~/myanimelist</text>
+        <text x="27" y="80" font-family="system-ui" font-size="34" font-weight="bold">Recently updated</text>
+        <path d="M0 132L920 110V360L892 388H0Z" fill="#071427" opacity=".96"/>''')
+    for i, (a, img) in enumerate(zip(recent(items), covers)):
+        title = a["anime_title_eng"] or a["anime_title"]
+        short = title if len(title) <= 17 else title[:16] + "…"
+        label = MAL_STATUS.get(a["status"], ("todo", "muted", "unknown"))[2]
+        seen, total = a["num_watched_episodes"], a["anime_num_episodes"]
+        progress = 155 * min(seen / total, 1) if total else 0
+        color = ["#88eddb", "#a9beff", "#dbafff"][i]
+        score = a["score"] or "–"
+        out.append(f'''<g transform="translate({24 + 298*i} 131)">
+          <title>{html.escape(title)}</title>
+          <path d="M0 10L10 0H100V146H0Z" fill="{color}" opacity=".65"/>
+          <image href="{img}" x="3" y="3" width="94" height="140" preserveAspectRatio="xMidYMid slice"/>
+          <text x="115" y="30" fill="{color}">{label}</text>
+          <text x="115" y="59" font-weight="bold">{html.escape(short)}</text>
+          <text x="115" y="89" font-size="14">ep {seen}/{total or "?"} · ★ {score}</text>
+          <rect x="115" y="111" width="155" height="6" rx="3" fill="#29435c"/>
+          <rect x="115" y="111" width="{progress:.1f}" height="6" rx="3" fill="{color}"/>
+        </g>''')
+    summary = " · ".join(f"{counts[code]} {label}" for code, (_, _, label) in MAL_STATUS.items())
+    out.append(f'''<path d="M26 300H894" stroke="#29465c"/>
+        <text x="26" y="331" fill="#a8c9df">{summary}</text>
+        <text x="26" y="365" fill="#80eed9">{episodes:,} episodes watched</text>
+        <text x="884" y="365" text-anchor="end">Mean score {average}</text></svg>''')
+    return ''.join(out)
 
 
 def check():
@@ -268,7 +219,7 @@ def check():
              for i, (st, sc) in enumerate([(2, 8), (2, 6), (1, 0), (4, 3)])]
     assert [a["updated_at"] for a in recent(anime)] == [3, 2, 1]
     svg = render_anime("demo", anime, ["data:,"] * 3, THEMES["light"])
-    assert "2 passed" in svg and "1 failed" in svg and ">FAIL<" in svg and "5.67 / 10" in svg
+    assert "2 completed" in svg and "1 dropped" in svg and "5.67 / 10" in svg
     print("ok")
 
 
@@ -281,7 +232,11 @@ if __name__ == "__main__":
     weeks = fetch(login, os.environ["GITHUB_TOKEN"])
     anime = fetch_anime(mal_user)
     covers = [cover(a["anime_image_path"]) for a in recent(anime)]
+    from profile_panels import achievements, repo_map, repositories
     os.makedirs(out_dir, exist_ok=True)
+    repos = repositories(login)
+    Path(out_dir, "repositories.svg").write_text(repo_map(repos))
+    Path(out_dir, "achievements.svg").write_text(achievements(weeks, repos, datetime.now(timezone.utc)))
     if os.environ.get("RENDER_CONTRIBUTIONS_ANIMATION") == "1":
         calendar = [
             {"column": col, "row": (datetime.fromisoformat(day["date"]).weekday() + 1) % 7,

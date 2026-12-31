@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Syarif · YouTube Music for GitHub",
+  "version": "1.0.0",
+  "permissions": ["nativeMessaging", "storage"],
+  "action": {"default_title": "Toggle public song sharing on GitHub"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://music.youtube.com/*"],
+    "js": ["track.js"]
+  }]
+}

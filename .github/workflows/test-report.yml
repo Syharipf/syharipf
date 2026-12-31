@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - scripts/test_report.py
+      - scripts/profile_panels.py
+      - assets/profile/*reef*.webp
       - scripts/contributions.html
       - scripts/render_contributions.mjs
       - .github/workflows/test-report.yml
@@ -36,6 +38,15 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y ffmpeg
           node scripts/render_contributions.mjs out
+
+      - name: Initialize the music card on first deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/music-output" --jq '.[] | select(.ref=="refs/heads/music-output") | .ref')
+          if [ -z "$branch" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/music-output -f sha="$GITHUB_SHA"
+          fi
 
       - name: Push profile assets to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
