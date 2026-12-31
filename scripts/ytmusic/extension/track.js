@@ -8,7 +8,9 @@ async function sync() {
   const title = player?.querySelector('.title')?.textContent.trim();
   const artist = player?.querySelector('.byline a')?.textContent.trim();
   const playing = audio && !audio.paused && !audio.ended && title && artist;
-  const track = playing ? {title, artist} : {};
+  const image = player?.querySelector('img.image, .thumbnail img, img#img');
+  const cover = image?.currentSrc || image?.src || navigator.mediaSession?.metadata?.artwork?.at(-1)?.src;
+  const track = playing ? {title, artist, cover: cover?.length < 2048 ? cover : ''} : {};
   const key = JSON.stringify(track);
   if (previous === key) return;
   pending = true;

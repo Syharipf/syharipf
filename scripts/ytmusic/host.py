@@ -3,6 +3,9 @@
 import base64
 from datetime import datetime, timedelta, timezone
 from html import escape
+from http.client import HTTPSConnection, HTTPException
+from pathlib import Path
+from urllib.parse import urlsplit
 import json
 import struct
 import subprocess
@@ -24,6 +27,36 @@ def fit_line(text, limit):
     return text
 
 
+def artwork(url):
+    """Only fetch bounded raster thumbnails from YouTube, without redirects."""
+    try:
+        parts = urlsplit(url)
+        if parts.scheme != 'https' or parts.netloc not in {
+            'lh3.googleusercontent.com', 'yt3.googleusercontent.com',
+            'i.ytimg.com', 'i1.ytimg.com', 'yt3.ggpht.com',
+        }:
+            return None
+        conn = HTTPSConnection(parts.hostname, timeout=5)
+        try:
+            conn.request('GET', parts.path + ('?' + parts.query if parts.query else ''))
+            response = conn.getresponse()
+            if response.status != 200:
+                return None
+            data = response.read(300001)
+        finally:
+            conn.close()
+        if len(data) <= 300000:
+            if data.startswith(b'\xff\xd8\xff'):
+                return 'jpeg', data
+            if data.startswith(b'\x89PNG\r\n\x1a\n'):
+                return 'png', data
+            if data.startswith(b'RIFF') and data[8:12] == b'WEBP':
+                return 'webp', data
+    except (HTTPException, OSError, ValueError):
+        pass
+    return None
+
+
 def card(track):
     title = ' '.join(track.get('title', '').split())
     artist = ' '.join(track.get('artist', '').split())
@@ -31,6 +64,16 @@ def card(track):
     now = datetime.now(timezone(timedelta(hours=7)))
     if not playing:
         title, artist = 'My playlist', 'Open on YouTube Music ↗'
+    cover = artwork(track.get('cover', '')) if playing else (
+        'jpeg', (Path(__file__).resolve().parents[2] / 'assets/profile/playlist.jpg').read_bytes())
+    sleeve = ''
+    if cover:
+        mime, data = cover
+        encoded = base64.b64encode(data).decode('ascii')
+        sleeve = f'''<clipPath id="sleeve"><rect x="15" y="22" width="146" height="146" rx="8"/></clipPath>
+<image x="15" y="22" width="146" height="146" clip-path="url(#sleeve)"
+ preserveAspectRatio="xMidYMid slice" href="data:image/{mime};base64,{encoded}"/>
+<rect x="15" y="22" width="146" height="146" rx="8" fill="none" stroke="#b5e6ff" stroke-opacity=".4"/>'''
     status = f'Playing · {now:%H:%M} WIB' if playing else 'Playback idle'
     bars = []
     for i in range(39):
@@ -63,7 +106,7 @@ def card(track):
 </defs>
 <rect x=".5" y=".5" width="919" height="189" rx="12" fill="url(#night)" stroke="#273e58"/>
 <path d="M1 146Q112 129 250 164T560 160T919 137V178Q919 189 907 189H13Q1 189 1 178Z" fill="url(#sea)" opacity=".47"/>
-<g transform="translate(99 95)">
+<g transform="translate({125 if cover else 99} 95) scale({.88 if cover else 1})">
  <circle r="79" fill="url(#wax)" stroke="#466584"/>
  <g id="grooves">{rings}
   <path d="M-64 -18A67 67 0 0 1 -35 -57M62 22A66 66 0 0 1 39 53" stroke="#accde8" opacity=".65" fill="none" stroke-width="2"/>
@@ -73,6 +116,7 @@ def card(track):
  <path d="M-12 -4q12 -13 24 0M-12 5q12 13 24 0" fill="none" stroke="#85ded6" stroke-width="2"/>
  <circle r="3" fill="#d4eafa"/>
 </g>
+{sleeve}
 <g clip-path="url(#info)">
  <circle cx="219" cy="44" r="12" fill="#ee657a"/><circle cx="219" cy="44" r="8" fill="none" stroke="#fff"/>
  <path d="M217 40l6 4-6 4Z" fill="#fff"/>
