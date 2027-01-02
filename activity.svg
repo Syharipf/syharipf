@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="258" viewBox="0 0 920 258" font-family="ui-monospace, monospace" font-size="15" fill="#dcebf9"><title>Public repositories by primary language and contributions by weekday</title><defs>
+              <linearGradient id="deep" x2=".2" y2="1">
+                <stop stop-color="#143d55"/><stop offset=".48" stop-color="#0a2037"/><stop offset="1" stop-color="#080d22"/>
+              </linearGradient>
+              <linearGradient id="trail">
+                <stop stop-color="#5cead1"/><stop offset=".55" stop-color="#74baff"/><stop offset="1" stop-color="#db9dff"/>
+              </linearGradient>
+              <clipPath id="hull"><path d="M0 26L26 0H920V232L894 258H0Z"/></clipPath>
+              <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse">
+                <path d="M23 0H0V23" fill="none" stroke="#7bbfe2" opacity=".085"/>
+              </pattern>
+            </defs>
+            <g clip-path="url(#hull)">
+              <rect width="920" height="258" fill="url(#deep)"/>
+              
+              <rect width="920" height="258" fill="url(#mesh)"/>
+            </g>
+            <style>
+              @media(prefers-reduced-motion:no-preference){
+                .pulse{animation:pulse 3s infinite alternate}
+                .flow{animation:flow 14s linear infinite}
+                @keyframes pulse{from{opacity:.25}to{opacity:1}}
+                @keyframes flow{to{stroke-dashoffset:-144}}
+              }
+            </style><style>@media(prefers-reduced-motion:no-preference){
+        .bar{transform-box:fill-box;transform-origin:bottom;animation:rise .9s ease-out}
+        @keyframes rise{from{transform:scaleY(0)}}
+        .arc{animation:reveal 1.2s ease-out}
+        @keyframes reveal{from{opacity:0;stroke-dashoffset:100}}
+        }</style>
+        <path d="M460 30V228" stroke="#315068"/>
+        <g font-size="19" font-weight="bold" fill="#98f4e7">
+          <text x="30" y="42">Languages by repository</text>
+          <text x="492" y="42">Contributions by weekday</text>
+        </g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#64e2d8" stroke-width="15" pathLength="100" stroke-dasharray="26.944444444444443 100" stroke-dashoffset="0" transform="rotate(-90 114 146)"/><g transform="translate(218 83)" fill="#64e2d8"><circle cy="-5" r="4"/><text x="14">C#</text><text x="210" text-anchor="end">27.8%</text></g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#92bfff" stroke-width="15" pathLength="100" stroke-dasharray="16.166666666666668 100" stroke-dashoffset="-27.77777777777778" transform="rotate(-90 114 146)"/><g transform="translate(218 109)" fill="#92bfff"><circle cy="-5" r="4"/><text x="14">Java</text><text x="210" text-anchor="end">16.7%</text></g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#c49bf8" stroke-width="15" pathLength="100" stroke-dasharray="13.472222222222221 100" stroke-dashoffset="-44.44444444444444" transform="rotate(-90 114 146)"/><g transform="translate(218 135)" fill="#c49bf8"><circle cy="-5" r="4"/><text x="14">Python</text><text x="210" text-anchor="end">13.9%</text></g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#ffbda2" stroke-width="15" pathLength="100" stroke-dasharray="10.777777777777777 100" stroke-dashoffset="-58.33333333333333" transform="rotate(-90 114 146)"/><g transform="translate(218 161)" fill="#ffbda2"><circle cy="-5" r="4"/><text x="14">JavaScript</text><text x="210" text-anchor="end">11.1%</text></g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#9be3ab" stroke-width="15" pathLength="100" stroke-dasharray="8.083333333333334 100" stroke-dashoffset="-69.44444444444444" transform="rotate(-90 114 146)"/><g transform="translate(218 187)" fill="#9be3ab"><circle cy="-5" r="4"/><text x="14">C++</text><text x="210" text-anchor="end">8.3%</text></g><circle class="arc" cx="114" cy="146" r="68" fill="none" stroke="#8195b4" stroke-width="15" pathLength="100" stroke-dasharray="21.555555555555554 100" stroke-dashoffset="-77.77777777777777" transform="rotate(-90 114 146)"/><g transform="translate(218 213)" fill="#8195b4"><circle cy="-5" r="4"/><text x="14">Other</text><text x="210" text-anchor="end">22.2%</text></g><text x="114" y="146" font-size="29" text-anchor="middle">36</text><text x="114" y="168" text-anchor="middle" fill="#abc4dc">repos</text><g transform="translate(519 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="121.32835820895522" width="30" height="81.67164179104478" rx="5" fill="url(#trail)"/><text y="111.32835820895522">48</text><text y="231" fill="#abc4dc">Mon</text></g><g transform="translate(575 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="180.88059701492537" width="30" height="22.119402985074625" rx="5" fill="url(#trail)"/><text y="170.88059701492537">13</text><text y="231" fill="#abc4dc">Tue</text></g><g transform="translate(631 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="162.16417910447763" width="30" height="40.83582089552239" rx="5" fill="url(#trail)"/><text y="152.16417910447763">24</text><text y="231" fill="#abc4dc">Wed</text></g><g transform="translate(687 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="134.94029850746267" width="30" height="68.05970149253731" rx="5" fill="url(#trail)"/><text y="124.94029850746269">40</text><text y="231" fill="#abc4dc">Thu</text></g><g transform="translate(743 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="201.29850746268656" width="30" height="1.7014925373134329" rx="5" fill="url(#trail)"/><text y="191.29850746268656">1</text><text y="231" fill="#abc4dc">Fri</text></g><g transform="translate(799 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="182.5820895522388" width="30" height="20.417910447761194" rx="5" fill="url(#trail)"/><text y="172.5820895522388">12</text><text y="231" fill="#abc4dc">Sat</text></g><g transform="translate(855 0)" text-anchor="middle"><rect x="-15" y="89" width="30" height="114" rx="5" fill="#163149"/><rect class="bar" x="-15" y="89.0" width="30" height="114.0" rx="5" fill="url(#trail)"/><text y="79.0">67</text><text y="231" fill="#abc4dc">Sun</text></g></svg>

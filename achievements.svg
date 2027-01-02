@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="196" viewBox="0 0 920 196" font-family="ui-monospace, monospace" font-size="15" fill="#dcebf9"><title>Personal milestones and Jakarta update time</title><defs>
+              <linearGradient id="deep" x2=".2" y2="1">
+                <stop stop-color="#143d55"/><stop offset=".48" stop-color="#0a2037"/><stop offset="1" stop-color="#080d22"/>
+              </linearGradient>
+              <linearGradient id="trail">
+                <stop stop-color="#5cead1"/><stop offset=".55" stop-color="#74baff"/><stop offset="1" stop-color="#db9dff"/>
+              </linearGradient>
+              <clipPath id="hull"><path d="M0 26L26 0H920V170L894 196H0Z"/></clipPath>
+              <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse">
+                <path d="M23 0H0V23" fill="none" stroke="#7bbfe2" opacity=".085"/>
+              </pattern>
+            </defs>
+            <g clip-path="url(#hull)">
+              <rect width="920" height="196" fill="url(#deep)"/>
+              
+              <rect width="920" height="196" fill="url(#mesh)"/>
+            </g>
+            <style>
+              @media(prefers-reduced-motion:no-preference){
+                .pulse{animation:pulse 3s infinite alternate}
+                .flow{animation:flow 14s linear infinite}
+                @keyframes pulse{from{opacity:.25}to{opacity:1}}
+                @keyframes flow{to{stroke-dashoffset:-144}}
+              }
+            </style><circle cx="89" cy="91" r="86" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="112" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="138" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="164" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="190" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="216" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><circle cx="89" cy="91" r="242" stroke="#72d8de" opacity=".18" fill="none" clip-path="url(#hull)"/><rect width="920" height="196" fill="#041324" opacity=".69" clip-path="url(#hull)"/>
+        <g transform="translate(89 91)" stroke="#75ebd8" stroke-linecap="round">
+          <circle r="64" stroke-dasharray="1 5.702" stroke-width="5" fill="#0a2136"/>
+          <circle r="51" stroke="#466b83" fill="none"/>
+          <path d="M0 0V-28" stroke-width="5" transform="rotate(323.0)"/>
+          <path d="M0 0V-43" stroke-width="3" stroke="#d6acff" transform="rotate(276)"/>
+          <circle r="4" fill="#e7ffff"/>
+        </g>
+        <text x="89" y="181" text-anchor="middle">10:46 WIB</text>
+        <text x="188" y="40" fill="#8ce4d6">GitHub activity · calendar snapshot</text>
+        <text x="889" y="40" text-anchor="end" fill="#aec8db">Updated 02 Jan 2027</text>
+        <path d="M188 145H890" stroke="#315068"/>
+        <text x="188" y="176" fill="#aec8db">Contribution period · 2025-12-28 — 2027-01-02</text><g transform="translate(188 0)"><text y="99" font-size="39" font-weight="bold" fill="#64e2d8">205</text><text y="126">Contributions</text></g><g transform="translate(368 0)"><text y="99" font-size="39" font-weight="bold" fill="#92bfff">33</text><text y="126">Active days</text></g><g transform="translate(548 0)"><text y="99" font-size="39" font-weight="bold" fill="#c49bf8">2</text><text y="126">Best streak · days</text></g><g transform="translate(728 0)"><text y="99" font-size="39" font-weight="bold" fill="#ffbda2">49</text><text y="126">Non-fork repos</text></g></svg>
